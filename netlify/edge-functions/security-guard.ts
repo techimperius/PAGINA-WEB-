@@ -31,7 +31,24 @@ const BLOCKED_UA_PATTERNS = [
   /bytespider/i,
   /gptbot/i,
   /ccbot/i,
+  /\bcurl\//i,
+  /\bwget\//i,
+  /python-requests/i,
+  /python-urllib/i,
+  /aiohttp/i,
+  /go-http-client/i,
+  /\baxios\//i,
+  /node-fetch/i,
+  /httpie/i,
+  /libwww-perl/i,
+  /ahrefsbot/i,
+  /semrushbot/i,
+  /mj12bot/i,
+  /dotbot/i,
+  /petalbot/i,
 ];
+
+const DIRECT_CODE_ASSET_RE = /^\/assets\/.*\.(js|mjs|css|glb|json|wasm)$/i;
 
 const ALLOWED_REFERER_HOSTS = new Set([
   "technologicalimperius.com",
@@ -145,13 +162,28 @@ export default async function handler(request: Request, _context: Context) {
     return serveErrorPage(request, 403, "/403.html");
   }
 
-  // 4. Anti-hotlinking protection for media & 3D assets (allowing own domains & OG bots)
+  // 4. Block direct browser navigation/download of source bundles & 3D models -> HTTP 403
+  const fetchDest = (request.headers.get("sec-fetch-dest") || "").toLowerCase();
+  const fetchMode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const fetchSite = (request.headers.get("sec-fetch-site") || "").toLowerCase();
+
+  if (
+    DIRECT_CODE_ASSET_RE.test(decodedPath) &&
+    (fetchDest === "document" || fetchMode === "navigate" || fetchSite === "cross-site")
+  ) {
+    return serveErrorPage(request, 403, "/403.html");
+  }
+
+  // 5. Anti-hotlinking protection for media & 3D assets (allowing own domains & OG bots)
   if (
     pathname.startsWith("/assets/") &&
     !pathname.startsWith("/assets/icons/") &&
     pathname !== "/assets/brand/marca-portada.webp" &&
     !SOCIAL_PREVIEW_BOTS.test(ua)
   ) {
+    if (fetchSite === "cross-site") {
+      return serveErrorPage(request, 403, "/403.html");
+    }
     const referer = request.headers.get("referer");
     if (referer) {
       try {

@@ -1,0 +1,40 @@
+# Redirección canónica www -> dominio raíz
+https://www.technologicalimperius.com/*  https://technologicalimperius.com/:splat  301!
+
+# Bloqueo de documentos internos, dotfiles y escaneos (HTTP 403)
+/.env                        /403.html  403!
+/.env.local                  /403.html  403!
+/.env.production             /403.html  403!
+/.git                        /403.html  403!
+/.git/*                      /403.html  403!
+/.htaccess                   /403.html  403!
+/.DS_Store                   /403.html  403!
+/README.md                   /403.html  403!
+/VERIFICACION.md             /403.html  403!
+/netlify.toml                /403.html  403!
+/netlify/*                   /403.html  403!
+/assets/art/hero-prompt.txt  /403.html  403!
+/wp-admin                    /403.html  403!
+/wp-admin/*                  /403.html  403!
+/wp-login.php                /403.html  403!
+/xmlrpc.php                  /403.html  403!
+/phpmyadmin                  /403.html  403!
+/phpmyadmin/*                /403.html  403!
+
+# Rutas limpias (sin .html)
+/marketing                   /marketing.html     200
+/invitaciones                /invitaciones.html  200
+/sistemas                    /sistemas.html      200
+/experiencias                /experiencias.html  200
+/laboratorio                 /experiencias.html  301!
+/promos                      /promos.html        200
+/galeria                     /promos.html        301!
+/contacto                    /contacto.html      200
+/privacidad                  /privacidad.html    200
+/terminos                    /terminos.html      200
+/catalogo                    https://catalogo.technologicalimperius.com/#catalogo 301!
+/demos                       https://demos.technologicalimperius.com/ 301!
+/demos/*                     https://demos.technologicalimperius.com/:splat 301!
+
+# Página 404 para rutas inexistentes
+/*                           /404.html  404

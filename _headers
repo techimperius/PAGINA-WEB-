@@ -1,0 +1,74 @@
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/assets/chunks/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/demos/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/art/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/brand/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/brand/marca-portada.webp
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/models/*.glb
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/videos/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/*.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/400.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/403.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/404.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/405.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/500.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/favicon.ico
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/icons/*
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

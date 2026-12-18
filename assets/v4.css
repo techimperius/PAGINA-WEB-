@@ -55,4 +55,41 @@ body[data-page="marketing.html"] .page-hero-art{color:#d0aeff}body[data-page="ma
 .legal-table th{color:#edf5ff;font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 .legal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .error-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
-@media(max-width:760px){.ti-cookie-bar{flex-direction:column;align-items:stretch;gap:12px;left:12px;right:12px;bottom:14px;padding:14px 15px}.ti-cookie-bar-actions{justify-content:flex-end;flex-wrap:wrap}.ti-cookie-foot{flex-direction:column-reverse}.ti-cookie-foot .button{width:100%}}
+.ti-company-section{background:radial-gradient(ellipse at 100% 20%,#26458f2e,transparent 55%),radial-gradient(ellipse at 0 85%,#1b586124,transparent 55%),#081022;border-block:1px solid #a8bbef22}
+.ti-brand-intro{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:30px;border-radius:var(--v4-radius);border:1px solid #9dbbe42b;background:linear-gradient(135deg,#10213d,#0b152a);margin-bottom:28px;box-shadow:0 20px 55px #0003}
+.ti-brand-emblem{width:92px;height:92px;border-radius:20px;background:#f8fafc;padding:10px;object-fit:contain;box-shadow:0 12px 35px #2254cf3d,0 0 0 1px #ffffff33;flex-shrink:0}
+.ti-brand-intro-copy>strong{display:inline-block;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;color:var(--v4-cyan);margin-bottom:10px}
+.ti-brand-intro-copy>p{font-size:.86rem;line-height:1.85;color:#bfd1e8;margin:0;max-width:860px}
+.ti-brand-intro-copy>p strong{color:#f2f7ff;font-weight:600}
+.ti-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.ti-kpi-card{padding:24px 22px;border-radius:16px;border:1px solid #a8bbef26;background:linear-gradient(145deg,#112340,#0c172d);transition:border-color .25s,transform .25s}
+.ti-kpi-card:hover{border-color:#74dcff66;transform:translateY(-4px)}
+.ti-kpi-card strong{display:block;font:600 2.35rem/1.05 var(--space);letter-spacing:-.05em;background:linear-gradient(110deg,#ffffff 15%,#8de7ff 65%,#bca2ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.ti-kpi-card span{display:block;font-size:.78rem;font-weight:600;color:#eaf2ff;margin-bottom:5px}
+.ti-kpi-card small{display:block;font-size:.66rem;line-height:1.65;color:#93abc9}
+.ti-suite-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:12px 0 22px;flex-wrap:wrap}
+.ti-suite-head h3{font-size:clamp(1.5rem,2.6vw,2.15rem);font-weight:500;letter-spacing:-.04em;margin:6px 0 0;color:#eef5ff}
+.ti-suite-head p{font-size:.76rem;color:#9eb5d2;max-width:430px;margin:0;line-height:1.7}
+.ti-suite-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.ti-suite-card{padding:22px 20px;border-radius:16px;border:1px solid #a8bbef24;background:linear-gradient(145deg,#11223e,#0b152a);display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
+.ti-suite-card:hover{border-color:#8cb8ff66;transform:translateY(-4px)}
+.ti-suite-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--v4-cyan)}
+.ti-suite-meta b{color:#c9b8ff;font-weight:600}
+.ti-suite-card h4{font:500 1.05rem/1.25 var(--space);color:#f0f6ff;margin:0;letter-spacing:-.02em}
+.ti-suite-card p{font-size:.69rem;line-height:1.65;color:#9eb5d1;margin:0;flex:1}
+.ti-suite-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ti-suite-tags span{font-size:.55rem;padding:4px 8px;border-radius:6px;background:#1a3157;border:1px solid #8eb5e82a;color:#cbe0fb}
+.ti-plans-strip{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center;padding:28px 30px;border-radius:var(--v4-radius);border:1px solid #8cb6ff38;background:radial-gradient(ellipse at 90% 0,#5f49a633,transparent 60%),linear-gradient(135deg,#13284d,#0c1730)}
+.ti-plans-copy h3{font-size:1.55rem;font-weight:500;letter-spacing:-.035em;margin:8px 0 10px;color:#f3f8ff}
+.ti-plans-copy p{font-size:.76rem;line-height:1.75;color:#adc2dd;margin:0}
+.ti-plans-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.ti-plans-pills div{padding:12px 13px;border-radius:10px;border:1px solid #9fc4f52b;background:#0a1529b8}
+.ti-plans-pills span{display:block;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:#8cc8ff;margin-bottom:4px}
+.ti-plans-pills strong{display:block;font:600 1.2rem/1.1 var(--space);color:#fff}
+.ti-plans-pills small{display:block;font-size:.58rem;color:#94acc9;margin-top:4px}
+.ti-plans-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.ti-plans-actions .button{justify-content:space-between;width:100%}
+.process-list.four-cols{grid-template-columns:repeat(4,1fr)}
+.process-list li:nth-child(4):before{background:#8de4ff}
+@media(max-width:1100px){.ti-kpi-grid,.ti-suite-grid,.process-list.four-cols{grid-template-columns:repeat(2,1fr)}.ti-plans-strip{grid-template-columns:1fr}}
+@media(max-width:760px){.ti-brand-intro{grid-template-columns:1fr;padding:22px;gap:18px}.ti-brand-emblem{width:74px;height:74px;border-radius:16px}.ti-kpi-grid,.ti-suite-grid,.ti-plans-pills,.process-list.four-cols{grid-template-columns:1fr}.ti-plans-strip{padding:22px}.ti-cookie-bar{flex-direction:column;align-items:stretch;gap:12px;left:12px;right:12px;bottom:14px;padding:14px 15px}.ti-cookie-bar-actions{justify-content:flex-end;flex-wrap:wrap}.ti-cookie-foot{flex-direction:column-reverse}.ti-cookie-foot .button{width:100%}}
